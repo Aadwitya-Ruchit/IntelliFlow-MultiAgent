@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── IntelliFlow Design System — White-First Light & #07080A Dark ──────── */
+:root {
+  /* Light Theme — Clean White Foundation */
+  --canvas: #FFFFFF;
+  --canvas-subtle: #F7F7F8;
+  --surface: #FFFFFF;
+  --surface-elevated: #F7F7F8;
+  --surface-hover: #EFEFF2;
+
+  /* Ink */
+  --ink: #171717;
+  --ink-muted: #66666D;
+  --ink-faint: #92929A;
+
+  /* Structural Hairline Borders */
+  --rule: #E7E7EA;
+  --rule-strong: #D4D4D8;
+  --grid-line: rgba(23, 23, 23, 0.035);
+
+  /* Brand Red / Coral */
+  --coral: #FF6363;
+  --coral-strong: #D9142D;
+  --coral-soft: rgba(255, 99, 99, 0.09);
+  --coral-border: rgba(255, 99, 99, 0.28);
+
+  /* Primary High-Contrast Surface (MD tertiary) */
+  --tertiary: #171717;
+  --tertiary-ink: #FFFFFF;
+
+  /* Supporting Accents */
+  --cyan: #38BDF8;
+  --emerald: #34D399;
+  --amber: #FBBF24;
+
+  --role-planner: #38BDF8;
+  --role-researcher: #FF6363;
+  --role-analyst: #34D399;
+  --role-writer: #FBBF24;
+  --role-reviewer: #52525B;
+
+  /* Restrained Depth (tonal separation + subtle sheen, no heavy drop shadows) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 12px 40px -16px rgba(0, 0, 0, 0.10);
+  --spotlight-color: rgba(255, 99, 99, 0.07);
+  --ambient-glow: rgba(255, 99, 99, 0.14);
+
+  /* Local/System Inter & Geist Mono Stacks */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark {
+  /* Dark Theme — Exact MD Spec (#07080A / #101114 / #FFFFFF0F / #2F3031) */
+  --canvas: #07080A;
+  --canvas-subtle: #101114;
+  --surface: #101114;
+  --surface-elevated: #15161A;
+  --surface-hover: #1B1D22;
+
+  /* Ink */
+  --ink: #FFFFFF;
+  --ink-muted: #9C9C9D;
+  --ink-faint: #6D6E72;
+
+  /* Borders */
+  --rule: rgba(255, 255, 255, 0.06);
+  --rule-strong: #2F3031;
+  --grid-line: rgba(255, 255, 255, 0.035);
+
+  /* Brand Red / Coral */
+  --coral-soft: rgba(255, 99, 99, 0.12);
+  --coral-border: rgba(255, 99, 99, 0.32);
+
+  /* MD Primary CTA Surface (#E6E6E6 with #2F3031 ink) */
+  --tertiary: #E6E6E6;
+  --tertiary-ink: #2F3031;
+
+  --role-reviewer: #E4E4E7;
+
+  /* Tonal & Glow Depth */
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+  --spotlight-color: rgba(255, 99, 99, 0.10);
+  --ambient-glow: rgba(255, 99, 99, 0.18);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 99, 99, 0.24);
+  color: var(--ink);
+}
+
+/* Subtle architectural grid */
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.raycast-ambient-coral {
+  background: radial-gradient(
+    55% 50% at 50% 45%,
+    var(--ambient-glow) 0%,
+    transparent 75%
+  );
+}
+
+.hero-streak-glow {
+  background:
+    radial-gradient(65% 55% at 50% 42%, rgba(255, 99, 99, 0.22) 0%, rgba(217, 20, 45, 0.08) 42%, transparent 72%);
+}
+
+html:not(.dark) .hero-streak-glow {
+  background:
+    radial-gradient(65% 55% at 50% 42%, rgba(255, 99, 99, 0.12) 0%, rgba(255, 99, 99, 0.04) 45%, transparent 72%);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+/* ── Motion & Keyframes ───────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes streakDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.02);
+    opacity: 1;
+  }
+}
+
+@keyframes ifPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes signalTravel {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-in-subtle {
+  animation: fadeInUp 520ms var(--ease-studio) both;
+}
+
+.animate-streak-drift {
+  animation: streakDrift 9s ease-in-out infinite;
+}
+
+.if-pulse {
+  animation: ifPulse 1.8s var(--ease-studio) infinite;
+}
+
+.animate-signal-dash {
+  stroke-dasharray: 6 6;
+  animation: signalTravel 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in-subtle,
+  .animate-streak-drift,
+  .if-pulse,
+  .animate-signal-dash {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Focus ────────────────────────────────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
